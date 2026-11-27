@@ -27,23 +27,32 @@ No live payloads. Analysis-only.
 security-blog/
 └── posts/
     └── malware-analysis/
-        ├── template.md          # copy this for a new post (draft: true)
-        └── your-post.md         # set draft: false to publish
+        ├── template/            # copy this folder for a new post (draft: true)
+        │   └── notes.md
+        ├── bendi/
+        │   ├── notes.md         # the post
+        │   ├── komari.png       # its images, beside it
+        │   └── login.png
+        └── ClaudeCodeMax20/
+            ├── notes.md
+            └── victims.png
 ```
 
-The portfolio builder **requires** `posts/` to exist. Posts live under `posts/<category>/`. Root-level files outside `posts/` are ignored.
+One folder per post: `posts/<category>/<post>/notes.md`, with that post's images in the same folder. The page URL is `/blog/<category>/<slug>/`, where the slug is the frontmatter `slug`, or the folder name when it is omitted. Renaming a folder therefore only changes its URL if the frontmatter has no `slug`.
+
+The portfolio builder **requires** `posts/` to exist. Posts live under `posts/<category>/`. Root-level files outside `posts/` are ignored. A flat `posts/<category>/<post>.md` still builds, but new posts should use a folder.
 
 ---
 
 ## Writing a new post
 
-1. Copy the template:
+1. Copy the template folder:
 
 ```bash
-cp posts/malware-analysis/template.md posts/malware-analysis/my-sample.md
+cp -r posts/malware-analysis/template posts/malware-analysis/my-sample
 ```
 
-2. Edit frontmatter: at minimum set `title`, `date`, `summary`, `tags`, and `draft: false`.
+2. Edit `posts/malware-analysis/my-sample/notes.md`: set `title`, `date`, `summary`, `tags`, `slug`, and `draft: false`. Put the post's images in the same folder and reference them relatively (`![caption](shot.png)`).
 
 3. Push to `main`. The portfolio **Build security blog** workflow rebuilds `/blog/` automatically (see below).
 
@@ -72,7 +81,8 @@ Fallback: the portfolio workflow also runs daily (`15 5 * * *`) and can be run m
 
 ## Current posts
 
-_None published yet: add a non-draft post under `posts/`._
+- `bendi` — Honeypot Worm: bendi.py (2026-09-26)
+- `ClaudeCodeMax20` — ClaudeCodeMax20 (2026-11-28)
 
 ---
 
